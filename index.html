@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas from Leo, Ethan, and Jo!</title>
+<meta name="description" content="A Christmas greeting with ringing bells and three of Santa's elves.">
+<meta name="theme-color" content="#0b2f2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+<link rel="preload" href="fonts/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brass"><stop offset="0" stop-color="#b9802a"/><stop offset=".35" stop-color="#ffe39a"/><stop offset=".6" stop-color="#e5b045"/><stop offset="1" stop-color="#94601b"/></linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0bd"/><stop offset=".45" stop-color="#e5b045"/><stop offset="1" stop-color="#8a5817"/></radialGradient>
+    <g id="jingle"><circle r="11" fill="url(#ball)"/><path d="M-7,3 H7 M0,3 V8" stroke="#54340c" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g id="bell">
+      <path d="M50,0 V92" stroke="#c8202f" stroke-width="5"/>
+      <g class="clapper"><path d="M50,110 V178" stroke="#7a4d14" stroke-width="4"/><circle cx="50" cy="181" r="9" fill="url(#ball)"/></g>
+      <path fill="url(#brass)" d="M50,92 C72,92 77,108 79,130 C81,152 86,162 95,172 Q50,184 5,172 C14,162 19,152 21,130 C23,108 28,92 50,92Z"/>
+      <path fill="none" stroke="#8a5817" stroke-opacity=".6" stroke-width="2.5" d="M14,161 Q50,171 86,161"/>
+      <path fill="#c8202f" d="M50,92 C36,74 14,74 16,90 C18,104 38,102 50,92 C64,74 86,74 84,90 C82,104 62,102 50,92Z"/>
+      <circle cx="50" cy="92" r="7" fill="#94121f"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="gift" id="gift">
+  <div class="wrap left"></div><div class="wrap right"></div>
+  <button class="bow" id="open" type="button">
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <path fill="#a01522" d="M140,105 L88,196 L118,184 L134,200 L160,110Z M160,105 L212,196 L182,184 L166,200 L140,110Z"/>
+      <path fill="#d92a3a" d="M150,95 C110,10 10,0 14,72 C18,150 110,140 150,95 C190,10 290,0 286,72 C282,150 190,140 150,95Z"/>
+      <path fill="#a01522" d="M150,95 C115,45 50,35 48,70 C50,108 110,112 150,95 C185,45 250,35 252,70 C250,108 190,112 150,95Z"/>
+      <rect x="126" y="70" width="48" height="50" rx="14" fill="#e8404f"/>
+    </svg>
+    <span class="tag">Open your present<small>Sound on for bells</small></span>
+  </button>
+</div>
+
+<div id="page">
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="bells" role="group" aria-label="Bells you can ring"><button class="bell" type="button" data-i="0" aria-label="Ring bell 1"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="1" aria-label="Ring bell 2"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="2" aria-label="Ring bell 3"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="3" aria-label="Ring bell 4"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="4" aria-label="Ring bell 5"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="5" aria-label="Ring bell 6"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="6" aria-label="Ring bell 7"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button><button class="bell" type="button" data-i="7" aria-label="Ring bell 8"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#bell"/></svg></button></div>
+
+  <main>
+    <section class="message">
+      <h1><span class="big">Merry Christmas</span> <span class="from">from Leo, Ethan, and Jo to you!</span></h1>
+      <div class="controls">
+        <button type="button" id="ring" class="primary">Ring the bells</button>
+        <button type="button" id="sound">Sound: on</button>
+      </div>
+    </section>
+
+    <figure class="photo">
+      <div class="frame">
+        <img src="images/family.jpg" width="1080" height="1080" alt="Leo, Ethan, and Jo sitting side by side and smiling, dressed as Santa's elves with felt hats, pointy ears, and jingle bell collars">
+        <svg class="costumes" viewBox="0 0 1080 1080" aria-hidden="true">
+          <g class="elf" data-elf="leo">
+            <g transform="translate(136,250) rotate(2) scale(-0.8,0.8)"><path fill="#c79a8b" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#a87266" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g><g transform="translate(260,262) rotate(8) scale(0.8,0.8)"><path fill="#c79a8b" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#a87266" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g>
+            <g transform="translate(190,322) rotate(0) scale(0.88)"><path fill="#c8202f" d="M-63,-6 A64,46 0 0 0 63,-6 L91,-10 L133,23 L79,37 L86,87 L31,68 L0,112 L-31,68 L-86,87 L-79,37 L-133,23 L-91,-10 Z"/><path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" d="M-71,-7 A72,53 0 0 0 71,-7"/><use href="#jingle" x="133" y="23"/><use href="#jingle" x="86" y="87"/><use href="#jingle" x="0" y="112"/><use href="#jingle" x="-86" y="87"/><use href="#jingle" x="-133" y="23"/></g>
+            <g transform="translate(204,160) rotate(5) scale(-0.92,0.92)"><g class="hat">
+              <path fill="#1f7a45" d="M-80,0 C-74,-66 -40,-122 18,-134 C62,-142 104,-122 122,-74 C98,-94 78,-88 78,-58 C80,-38 82,-20 80,0 Q0,22 -80,0Z"/>
+              <path fill="#000" fill-opacity=".16" d="M78,-58 C78,-88 98,-94 122,-74 C104,-104 72,-108 52,-92 C40,-60 50,-20 56,8 L80,0 C82,-20 80,-38 78,-58Z"/>
+              <path fill="#c8202f" d="M-90,-16 Q0,14 90,-16 L92,10 L77,32 L61,17 L46,39 L31,22 L15,43 L0,24 L-15,43 L-31,22 L-46,39 L-61,17 L-77,32 L-92,8 Z"/>
+              <use href="#jingle" transform="translate(124,-66) scale(1.5)"/>
+            </g></g>
+          </g>
+          <g class="elf" data-elf="ethan">
+            <g transform="translate(474,278) rotate(0) scale(-0.82,0.82)"><path fill="#b98a80" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#96635a" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g><g transform="translate(594,282) rotate(2) scale(0.82,0.82)"><path fill="#b98a80" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#96635a" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g>
+            <g transform="translate(536,366) rotate(0) scale(0.92)"><path fill="#1f7a45" d="M-63,-6 A64,46 0 0 0 63,-6 L91,-10 L133,23 L79,37 L86,87 L31,68 L0,112 L-31,68 L-86,87 L-79,37 L-133,23 L-91,-10 Z"/><path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" d="M-71,-7 A72,53 0 0 0 71,-7"/><use href="#jingle" x="133" y="23"/><use href="#jingle" x="86" y="87"/><use href="#jingle" x="0" y="112"/><use href="#jingle" x="-86" y="87"/><use href="#jingle" x="-133" y="23"/></g>
+            <g transform="translate(532,190) rotate(2) scale(0.98,0.98)"><g class="hat">
+              <path fill="#c8202f" d="M-80,0 C-74,-66 -40,-122 18,-134 C62,-142 104,-122 122,-74 C98,-94 78,-88 78,-58 C80,-38 82,-20 80,0 Q0,22 -80,0Z"/>
+              <path fill="#000" fill-opacity=".16" d="M78,-58 C78,-88 98,-94 122,-74 C104,-104 72,-108 52,-92 C40,-60 50,-20 56,8 L80,0 C82,-20 80,-38 78,-58Z"/>
+              <path fill="#1f7a45" d="M-90,-16 Q0,14 90,-16 L92,10 L77,32 L61,17 L46,39 L31,22 L15,43 L0,24 L-15,43 L-31,22 L-46,39 L-61,17 L-77,32 L-92,8 Z"/>
+              <use href="#jingle" transform="translate(124,-66) scale(1.5)"/>
+            </g></g>
+          </g>
+          <g class="elf" data-elf="jo">
+            <g transform="translate(796,350) rotate(4) scale(-0.8,0.8)"><path fill="#c99c8e" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#aa7568" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g><g transform="translate(930,366) rotate(10) scale(0.8,0.8)"><path fill="#c99c8e" d="M-6,26 C-8,2 14,-26 64,-50 C62,-14 40,26 6,36 C-2,38 -6,34 -6,26Z"/><path fill="#aa7568" d="M6,20 C10,2 26,-16 50,-32 C46,-8 30,14 12,24Z"/></g>
+            <g transform="translate(842,416) rotate(4) scale(0.82)"><path fill="#c8202f" d="M-63,-6 A64,46 0 0 0 63,-6 L91,-10 L133,23 L79,37 L86,87 L31,68 L0,112 L-31,68 L-86,87 L-79,37 L-133,23 L-91,-10 Z"/><path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" d="M-71,-7 A72,53 0 0 0 71,-7"/><use href="#jingle" x="133" y="23"/><use href="#jingle" x="86" y="87"/><use href="#jingle" x="0" y="112"/><use href="#jingle" x="-86" y="87"/><use href="#jingle" x="-133" y="23"/></g>
+            <g transform="translate(884,266) rotate(9) scale(1.0,1.0)"><g class="hat">
+              <path fill="#1f7a45" d="M-80,0 C-74,-66 -40,-122 18,-134 C62,-142 104,-122 122,-74 C98,-94 78,-88 78,-58 C80,-38 82,-20 80,0 Q0,22 -80,0Z"/>
+              <path fill="#000" fill-opacity=".16" d="M78,-58 C78,-88 98,-94 122,-74 C104,-104 72,-108 52,-92 C40,-60 50,-20 56,8 L80,0 C82,-20 80,-38 78,-58Z"/>
+              <path fill="#c8202f" d="M-90,-16 Q0,14 90,-16 L92,10 L77,32 L61,17 L46,39 L31,22 L15,43 L0,24 L-15,43 L-31,22 L-46,39 L-61,17 L-77,32 L-92,8 Z"/>
+              <use href="#jingle" transform="translate(124,-66) scale(1.5)"/>
+            </g></g>
+          </g>
+        </svg>
+        <button type="button" class="who" data-elf="leo" style="--x:0%;--w:32%" aria-label="Jingle Leo's hat"><span>Leo</span></button>
+        <button type="button" class="who" data-elf="ethan" style="--x:32%;--w:36%" aria-label="Jingle Ethan's hat"><span>Ethan</span></button>
+        <button type="button" class="who" data-elf="jo" style="--x:68%;--w:32%" aria-label="Jingle Jo's hat"><span>Jo</span></button>
+      </div>
+      <figcaption>Tap an elf to make their hat jingle.</figcaption>
+    </figure>
+  </main>
+
+  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8fb8b4" d="M0,110 C260,20 480,60 760,120 S1240,150 1440,60 V200 H0Z"/>
+    <path fill="#f4f8f5" d="M0,150 C300,190 520,90 820,130 S1260,190 1440,130 V200 H0Z"/>
+  </svg>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
